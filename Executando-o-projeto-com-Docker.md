@@ -1,3 +1,12 @@
+### Observabilidade
+```
+docker run --name fasttechfoods-prometheus `
+           --network fasttechfoods-network `
+           -p 9090:9090 `
+           -d `
+           prom/prometheus:latest
+```
+
 
 ### Build
 
