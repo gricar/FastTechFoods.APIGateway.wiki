@@ -1,6 +1,12 @@
-Welcome to the FastTechFoods.APIGateway wiki!
+# Fast Tech Foods
 
+## Diagrama de Arquitetura dos Microserviços
 
+<img width="578" height="459" alt="image" src="https://github.com/user-attachments/assets/6962826a-537f-4623-ad0c-0806812f89c6" />
+
+## Eventos
+
+<img width="922" height="505" alt="image" src="https://github.com/user-attachments/assets/e7edd00e-85d1-4562-9c47-dff070cb8886" />
 
 ***
 
