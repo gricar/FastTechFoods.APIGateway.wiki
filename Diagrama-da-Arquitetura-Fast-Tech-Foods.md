@@ -48,3 +48,27 @@ Welcome to the FastTechFoods.APIGateway wiki!
 * Build & Test: Compila o código, executa testes unitários/integração, e gera imagens Docker.
 * Container Registry: Armazena as imagens Docker construídas.
 * Deploy to Kubernetes: Implanta as novas versões no cluster Kubernetes usando ferramentas como kubectl e Kustomize.
+
+
+***
+
+## Justificativa Técnica das Decisões Arquiteturais
+### Arquitetura de Microserviços
+> Permite que equipes pequenas trabalhem em serviços independentes, facilitando o desenvolvimento paralelo, a escalabilidade (cada serviço pode escalar independentemente) e a adoção de diferentes tecnologias para diferentes contextos. Promove resiliência, pois a falha em um serviço não derruba o sistema inteiro.
+
+### API Gateway (YARP)
+> Centraliza preocupações cross-cutting (autenticação, autorização, rate limiting, roteamento) que de outra forma teriam que ser implementadas em cada MS. Simplifica a comunicação cliente-servidor e evita expor a topologia interna dos MSs. YARP é um reverse proxy de código aberto e performático da Microsoft, nativo para .NET.
+
+### Domain-Driven Design (DDD)
+> Modela o software em torno do domínio de negócio, resultando em um código mais expressivo, robusto e fácil de manter, pois as regras de negócio são centralizadas nos agregados. Garante a consistência dos dados e a execução correta das operações.
+
+### Persistência de dados (SQL Server e MongoDB)
+> SQL Server: Ideal para dados transacionais complexos, com forte consistência e relações (pedidos, clientes e produtos referenciais).
+
+> MongoDB: Excelente para dados semi-estruturados, flexíveis e de alta volume (status de preparo na cozinha), oferecendo escalabilidade horizontal e agilidade no desenvolvimento.
+
+### Mensageria Assíncrona (RabbitMQ)
+> Desacopla os Microserviços, tornando-os mais independentes e resilientes a falhas de outros serviços. Habilita comunicação assíncrona para eventos de integração (OrderCreatedEvent, OrderCancelledEvent), essencial para manter a consistência eventual em um sistema distribuído.
+
+### Orquestração com Kubernetes (K8s)
+> Fornece uma plataforma robusta e escalável para gerenciar contêineres em produção. Automatiza o deployment, escalabilidade, self-healing, service discovery e gerenciamento de volumes, reduzindo a complexidade operacional.
