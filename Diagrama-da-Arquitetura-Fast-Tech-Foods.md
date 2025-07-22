@@ -2,7 +2,7 @@
 
 ## Diagrama de Arquitetura dos Microserviços
 
-<img width="578" height="459" alt="image" src="https://github.com/user-attachments/assets/6962826a-537f-4623-ad0c-0806812f89c6" />
+<img width="568" height="489" alt="image" src="https://github.com/user-attachments/assets/287b23a6-deec-4930-af04-5c00c2f053a7" />
 
 ## Eventos
 
